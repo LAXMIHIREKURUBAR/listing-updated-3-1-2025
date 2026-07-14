@@ -1,0 +1,236 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceramic Pro - Premium Paint Protection</title>
+    <style>
+        /* =========================================
+           1. CORE RESET & PREMIUM THEME
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #060606; /* Exact rich dark matte black background */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* =========================================
+           2. MAIN GRID CONTAINER Layout
+           ========================================= */
+        .matrix-container {
+            position: relative;
+            width: 100%;
+          display: grid;
+            grid-template-columns: 1.1fr 1.4fr 1.5fr; /* Controls left text, center car, right curve space */
+            align-items: center;
+            min-height: 720px;
+        }
+
+        /* =========================================
+           3. LEFT COLUMN: TYPOGRAPHY
+           ========================================= */
+        .brand-intro {
+            z-index: 10;
+            padding-bottom: 40px;
+        }
+
+        .brand-intro h2 {
+            font-size: 3.2rem;
+            font-weight: 500;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+        }
+
+        .brand-intro p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #8a8a8f; /* High-end muted description text gray */
+            max-width: 360px;
+        }
+
+        /* =========================================
+           4. CENTER COLUMN: CAR CONTAINER
+           ========================================= */
+        .vehicle-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 5;
+        }
+
+        .vehicle-wrapper img {
+            width: 125%; /* Laps beautifully under the text and features for deep layer depth */
+            max-width: 780px;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            pointer-events: none;
+            /* Subtly grounds the vehicle into the dark background */
+            filter: drop-shadow(0 20px 35px rgba(0,0,0,0.9)); 
+        }
+
+        /* =========================================
+           5. RIGHT COLUMN: MATHEMATICAL ARC SYSTEM
+           ========================================= */
+        .curve-showcase {
+            position: relative;
+            height: 680px; /* Locked height ensures curve remains structurally sound */
+            width: 100%;
+            z-index: 10;
+        }
+
+        /* The background vector line from the design */
+        .arc-svg-line {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .nodes-list {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            list-style: none;
+            z-index: 2;
+        }
+
+        /* Individual Feature Wrapper */
+        .curve-node {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            transform: translateY(-50%);
+            white-space: nowrap;
+        }
+
+        /* High-fidelity glowing magenta indicators */
+        .node-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #d62381; /* Exact brand pink */
+            border-radius: 50%;
+            box-shadow: 0 0 8px #d62381, 0 0 16px rgba(214, 35, 129, 0.6);
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        /* Horizontal Connecting Stroke Line */
+        .node-dot::after {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 50%;
+            width: 20px; /* Matches exact design spacing */
+            height: 1px;
+            background-color: rgba(214, 35, 129, 0.35);
+        }
+
+        /* Text Label Styling */
+        .node-label {
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: #e5e5e7;
+            padding-left: 28px; /* Pushes text cleanly past the connector line */
+            letter-spacing: -0.01em;
+            transition: color 0.25s ease;
+        }
+
+        .curve-node:hover .node-label {
+            color: #d62381;
+        }
+
+        /* =========================================
+           6. EXACT XY ARCHITECTURE (C-Arc Blueprint)
+           ========================================= */
+        .pt-1  { top: 5%;   left: 12%; }
+        .pt-2  { top: 14%;  left: 21%; }
+        .pt-3  { top: 23%;  left: 27%; }
+        .pt-4  { top: 32%;  left: 31%; }
+        .pt-5  { top: 41%;  left: 33%; }
+        .pt-6  { top: 50%;  left: 33%; }
+        .pt-7  { top: 59%;  left: 31%; }
+        .pt-8  { top: 68%;  left: 27%; }
+        .pt-9  { top: 77%;  left: 21%; }
+        .pt-10 { top: 86%;  left: 12%; }
+
+        /* =========================================
+           7. RESPONSIVE MOBILE FLOW (Auto Fallback)
+           ========================================= */
+        @media (max-width: 1100px) {
+            .matrix-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+                padding: 60px 24px;
+            }
+            .brand-intro, .vehicle-wrapper, .curve-showcase {
+                position: relative;
+                width: 100%;
+                left: 0 !important;
+                top: 0 !important;
+                transform: none !important;
+            }
+            .brand-intro { text-align: center; display: flex; flex-direction: column; align-items: center; }
+            .vehicle-wrapper img { width: 100%; max-width: 550px; margin: 0 auto; }
+            .curve-showcase { height: auto; }
+            .arc-svg-line { display: none; }
+            .nodes-list { position: relative; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; padding-left: 15px; }
+            .curve-node { position: relative; transform: none; left: 0 !important; top: 0 !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="matrix-container">
+        
+        <div class="brand-intro">
+            <h2>Why Choose<br>Ceramic Pro</h2>
+            <p>High-performance nano ceramic coating designed for superior shine, durability, and easy maintenance.</p>
+        </div>
+
+        <div class="vehicle-wrapper">
+            <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?q=80&w=1000&auto=format&fit=crop" alt="Ceramic Pro Mustang">
+        </div>
+
+        <div class="curve-showcase">
+            <svg class="arc-svg-line" viewBox="0 0 400 680" preserveAspectRatio="none">
+                <path d="M 50 34 C 180 150, 180 530, 50 585" fill="none" stroke="rgba(214, 35, 129, 0.22)" stroke-width="1.2"/>
+            </svg>
+
+            <ul class="nodes-list">
+                <li class="curve-node pt-1"><div class="node-dot"></div><span class="node-label">Easy Daily Maintenance</span></li>
+                <li class="curve-node pt-2"><div class="node-dot"></div><span class="node-label">Superhydrophobic Effect</span></li>
+                <li class="curve-node pt-3"><div class="node-dot"></div><span class="node-label">Oxidation Resistance</span></li>
+                <li class="curve-node pt-4"><div class="node-dot"></div><span class="node-label">UV Resistance</span></li>
+                <li class="curve-node pt-5"><div class="node-dot"></div><span class="node-label">Oxidation Resistance</span></li>
+                <li class="curve-node pt-6"><div class="node-dot"></div><span class="node-label">Advanced Chemical Resistance</span></li>
+                <li class="curve-node pt-7"><div class="node-dot"></div><span class="node-label">Temperature Resistance</span></li>
+                <li class="curve-node pt-8"><div class="node-dot"></div><span class="node-label">Corrosion Resistance</span></li>
+                <li class="curve-node pt-9"><div class="node-dot"></div><span class="node-label">Improves Resale Value</span></li>
+                <li class="curve-node pt-10"><div class="node-dot"></div><span class="node-label">High Gloss Finishing</span></li>
+            </ul>
+        </div>
+
+    </div>
+
+</body>
+</html>

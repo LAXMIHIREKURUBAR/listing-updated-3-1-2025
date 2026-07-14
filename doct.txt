@@ -1,0 +1,34 @@
+School Campus Website Features:
+
+15 December 2024
+10:30
+
+Header - Kids School, Primary School, High School, Boarding School, CBSE Schools, ICSE Schools, Exams, Tuition Centre, Pricing  Add School/Institute Tab - Ref. https://www.collegedekho.com/
+
+Banner - Search School, Location with 4 Tab like reference website -  https://schoolgarten.com/schools/
+
+	1. First Section after banner in BOX - Pre School, Primary School, Middle School, High School, CBSE School, ICSE School, Residential School - Ref Website https://collegeadmissiondekho.org/home/
+	2. Find the Perfect School for you : Top 20 Kids School, Top 20 Primary School, Top 20 Middle School, Top 20 High School, Top 20 CBSE School, Top 20 ICSE School, Top 20 Residential School - Ref https://www.collegedekho.com/
+	3. Features Schools for you:  Kids School, Features Primary School, Features Middle School, Features High School, Features CBSE School - Ref https://www.collegedekho.com/ (Video Section)
+	4. Schools Listing And Applying Enquiry - https://www.collegedekho.com/btech-colleges-in-india/
+	5. School Page - https://www.collegedekho.com/colleges/universal-group-of-institutions
+	6. Register Your School - https://schoolgarten.com/add-school/
+	7. Explore Near by Schools  - 
+	8. Poll
+	9. Quiz of the Day - Answer these questions and get 10% discount in admission -  Winners name scrolling 
+	10. FAQs
+	11. Become our seller partner -  https://digitalclassworld.com/
+	12. Why Choose Us 
+	13. Customer Testimonials
+	14. Blogs - 
+	15. Books Listing with payment gateway integration - https://digitalclassworld.com/e-learning/categories/27/cbse 
+	16. Home Tuition and Online Classes Listing with payment gateway integration - https://digitalclassworld.com/e-learning/categories/27/cbse 
+	17. Top Listed Schools (Logo Scrolling)
+	18. Explore Schools by State and City - 
+
+Footer Section
+
+Note: Refrence Website: 1. Pricing Reference - https://classhud.com/pricing ; 2. Add School Refrence - https://classhud.com/pricing ; Banner Section Ref - https://schoolgarten.com/schools/ ; 
+Auto Pop up Ref - https://collegeadmissiondekho.org/home/ 
+Apply for Free Admission Assistance - Ref https://collegeadmissiondekho.org/admission/
+Enquiry Button - Ref https://collegeadmissiondekho.org/admission/

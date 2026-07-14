@@ -1,0 +1,140 @@
+﻿<section class="partner-section pdng-tp pdng-lt-rt">
+<div class="container partner-grid all-heading">
+<div class="partner-content">
+<h2>Reliable Support for Industrial<br> Maintenance Activities</h2>
+<div class="partner-img"></div>
+</div>
+<div class="partner-img-new">
+<p>Industrial bolting activities require trained personnel, operational discipline, and coordinated execution support during maintenance operations. Tech Delta supports industrial maintenance environments through structured operational coordination and field support.</p>
+<div class="advantages-grids">
+<div class="adv-cards">
+<div class="adv-headers">
+<span class="adv-icon"><img src="https://vipaccounts.org/tech-delta/wp-content/uploads/2026/05/services-icons-4.svg" alt="icon"/></span>
+<h6>Trained Personnel</h6>
+</div>
+<p>Field teams experienced in industrial maintenance environments.</p>
+</div>
+<div class="adv-cards">
+<div class="adv-headers">
+<span class="adv-icon"><img src="https://vipaccounts.org/tech-delta/wp-content/uploads/2026/05/services-icons-1.svg" alt="icon"/></span>
+<h6>Controlled Execution</h6>
+</div>
+<p>Operational support aligned with industrial maintenance procedures.</p>
+</div>
+<div class="adv-cards">
+<div class="adv-headers">
+<span class="adv-icon"><img src="https://vipaccounts.org/tech-delta/wp-content/uploads/2026/05/services-icons-2.svg" alt="icon"/></span>
+<h6>Shutdown Integration</h6>
+</div>
+<p>Bolting activities integrated with maintenance and turnaround schedules.</p>
+</div>
+<div class="adv-cards">
+<div class="adv-headers">
+<span class="adv-icon"><img src="https://vipaccounts.org/tech-delta/wp-content/uploads/2026/05/services-icons-3.svg" alt="icon"/></span>
+<h6>Safety Oriented</h6>
+</div>
+<p>Field execution aligned with industrial operational and site safety requirements.</p>
+</div>
+</div>
+</div>
+</div>
+</section> 
+<style>
+    /* This hides the mobile accordion arrow when viewing on a desktop */
+.adv-headers .arrow {
+  display: none;
+}
+
+
+/* --- 2. MOBILE ONLY STYLES (Screens smaller than 768px) --- */
+@media screen and (max-width: 767px) {
+  
+  /* Reset the grid container to stack vertically like an accordion */
+  .advantages-grids {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Spacing between accordion tabs */
+  }
+
+  /* Style each card to look like a clickable tab */
+  .adv-cards {
+    border: 1px solid #e0e0e0; 
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  /* Align icon, text, and arrow horizontally */
+  .adv-headers {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  /* Push the arrow to the far right side */
+  .adv-headers h6 {
+    margin: 0;
+    flex-grow: 1; 
+  }
+
+  /* Make the arrow visible on mobile and style it */
+  .adv-headers .arrow {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid #666;
+    border-bottom: 2px solid #666;
+    transform: rotate(45deg); /* Points down */
+    transition: transform 0.3s ease;
+  }
+
+  /* HIDE THE CONTENT BY DEFAULT ON MOBILE */
+  .adv-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease;
+    padding: 0 15px; /* Keeps horizontal padding, removes vertical padding */
+  }
+
+  .adv-content p {
+    margin: 0;
+    padding-bottom: 15px; /* Adds spacing below text when open */
+  }
+
+  /* --- OPEN STATE ACTIVE STYLES --- */
+  /* When JavaScript adds the '.is-open' class, expand the content */
+  .adv-cards.is-open .adv-content {
+    max-height: 150px; /* Adjust if your text is longer */
+  }
+
+  /* Rotate the arrow to point up when open */
+  .adv-cards.is-open .adv-headers .arrow {
+    transform: rotate(-135deg); 
+  }
+}
+</style>
+<script>
+    document.querySelectorAll('.adv-headers').forEach(header => {
+  header.addEventListener('click', () => {
+    
+    // ONLY run this accordion toggle if the screen is mobile size (under 768px)
+    if (window.innerWidth < 768) {
+      const currentCard = header.parentElement;
+      const isOpen = currentCard.classList.contains('is-open');
+
+      // 1. Close all other accordion panels first
+      document.querySelectorAll('.adv-cards').forEach(card => {
+        card.classList.remove('is-open');
+      });
+
+      // 2. If the clicked panel wasn't already open, open it
+      if (!isOpen) {
+        currentCard.classList.add('is-open');
+      }
+    }
+    
+  });
+});
+</script>

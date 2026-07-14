@@ -1,0 +1,396 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Globally Certified Protection Section</title>
+    <style>
+        body{background-color:#0a0a0a;color:#ffffff;font-family:'Segoe UI',Roboto,sans-serif;margin:0;padding:0;}
+        .pdng-lt-rt{padding-left:80px;padding-right:80px;box-sizing:border-box;}
+        h1,h2,h3,h4,h5,h6,p,ul{margin:0px !important;}
+
+        /* EXACT SPECIFICATION FOR THE GLOBALLY CERTIFIED PROTECTION LAYOUT */
+        .certified-protection-section {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            background-color: #111111;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .certified-main-container {
+            display: grid;
+            grid-template-columns: 1fr 1.05fr;
+            gap: 70px;
+            width: 100%;
+            align-items: center;
+        }
+
+        /* LEFT COLUMN BLOCK */
+        .certified-content-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .certified-content-left h2 {
+            font-size: clamp(2.2rem, 1.8rem + 1.8vw, 3.2rem);
+            font-weight: 500;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            margin-bottom: 30px !important;
+        }
+
+        .certified-content-left p {
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: #aaaaaa !important;
+            max-width: 540px;
+            font-weight: 300;
+            letter-spacing: 0.2px;
+            margin-bottom: 50px !important;
+        }
+
+        /* LAUREL BADGES TRACK PANEL */
+        .certified-badges-row {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .certified-badges-row img {
+            height: 65px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+            opacity: 0.95;
+        }
+
+        /* RIGHT MODULE COLUMN BLOCK */
+        .certified-cards-right {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            width: 100%;
+        }
+
+        /* CARD ROW SPAN LOGIC MIXINS */
+        .certified-card-panel {
+            background-color: #191919;
+            border-radius: 12px;
+            padding: 35px 30px;
+            border: 1px solid rgba(255,255,255,0.02);
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .certified-card-panel.full-width-span {
+            grid-column: 1 / span 2;
+            padding: 35px 40px;
+        }
+
+        /* CARD HEADER METADATA COMPONENTS */
+        .card-title-flex-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-icon-graphics {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-icon-graphics svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .certified-card-panel h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: -0.2px;
+        }
+
+        .certified-card-panel p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #aaaaaa !important;
+            font-weight: 300;
+            letter-spacing: 0.1px;
+        }
+
+        /* AUTO STABLE FLUID RESPONSIVE RE-ENGINEERING BREAKPOINTS */
+        @media(max-width:1200px) {
+            .certified-protection-section {
+                height: auto;
+                min-height: auto;
+                padding-top: 100px;
+                padding-bottom: 100px;
+            }
+            .certified-main-container {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            .certified-content-left p {
+                max-width: 100%;
+                margin-bottom: 35px !important;
+            }
+        }
+
+        @media(max-width:768px) {
+            .certified-protection-section {
+                padding-top: 80px;
+                padding-bottom: 80px;
+            }
+           
+            .certified-badges-row {
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+            .certified-badges-row img {
+                height: 50px;
+            }
+            .certified-cards-right {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .certified-card-panel.full-width-span {
+                grid-column: span 1;
+                padding: 35px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="certified-protection-section pdng-lt-rt">
+        <div class="certified-main-container">
+            
+            <div class="certified-content-left">
+                <h2>Globally Certified Protection.</h2>
+                <p>Ceramic Pro is the only ceramic coating in the world to be officially tested and certified by SGS, the world's leading testing, inspection, &amp; certification company. It achieved the highest possible results in every test.</p>
+                
+                <div class="certified-badges-row">
+                    <img src="https://vipaccounts.org/tech-delta/wp-content/uploads/2026/05/Icon-new-1.svg" alt="Asia Best Brand Award Laurels">
+                    <img src="https://vipaccounts.org/tech-delta/wp-content/uploads/2026/05/Icon-new-2.svg" alt="SGS Labs Verified Shield Tag">
+                    <img src="https://vipaccounts.org/tech-delta/wp-content/uploads/2026/05/Icon-new-3.svg" alt="9H Certified Hardness Crest Emblem">
+                    <img src="https://vipaccounts.org/tech-delta/wp-content/uploads/2026/05/Icon-new-4.svg" alt="Reach Compliance Safety European Star Stamp">
+                </div>
+            </div>
+
+            <div class="certified-cards-right">
+                
+                <div class="certified-card-panel">
+                    <div class="card-title-flex-header">
+                        <div class="card-icon-graphics">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#e21b65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <h4>SGS Certified</h4>
+                    </div>
+                    <p>Verified for hardness, flexibility, and chemical resistance.</p>
+                </div>
+
+                <div class="certified-card-panel">
+                    <div class="card-title-flex-header">
+                        <div class="card-icon-graphics">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#e21b65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49"/></svg>
+                        </div>
+                        <h4>IMO Certified</h4>
+                    </div>
+                    <p>Approved by the International Maritime Organization.</p>
+                </div>
+
+                <div class="certified-card-panel full-width-span">
+                    <div class="card-title-flex-header">
+                        <div class="card-icon-graphics">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#e21b65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85"/></svg>
+                        </div>
+                        <h4>100% Non-Toxic</h4>
+                    </div>
+                    <p>Rigorous testing proves that Ceramic Pro formulas are entirely safe, environmentally friendly, and contain zero harsh chemicals or toxic elements.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Automotive Detailing Hero</title>
+    <style>
+        body{background-color:#0a0a0a;color:#ffffff;font-family:'Segoe UI',Roboto,sans-serif;margin:0;padding:0;}
+        h1,h2,h3,h4,h5,h6,p,ul{margin:0px !important;}
+
+        /* EXACT DESIGN SPECIFICATION FOR INDEPENDENT HERO BANNER */
+        .premium-hero-container {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(10,10,10,0.9) 100%), 
+                        url(https://vipaccounts.org/tech-delta/wp-content/uploads/2026/05/hm-bnr-bg-scaled.webp) center/cover no-repeat;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px 80px 100px 80px;
+            overflow: hidden;
+        }
+
+        /* HEADER NAVIGATION DESK INTERFACE */
+        .hero-navigation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            z-index: 5;
+            position: relative;
+        }
+        .header-brand-logo {
+            height: 38px;
+            width: auto;
+            display: block;
+        }
+        .header-menu-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            padding-left: 0;
+        }
+        .header-menu-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+        .header-menu-links a:hover, .header-menu-links .active-link {
+            opacity: 1;
+        }
+        .header-hotline-pinnacle {
+            background-color: #d62381;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-hotline-pinnacle:hover {
+            background-color: #b5186a;
+        }
+
+        /* LOWER TYPOGRAPHY BLOCK AND META MATRIX CONTAINER */
+        .hero-lower-content-stack {
+            width: 100%;
+            z-index: 3;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .hero-headline-title-box {
+            max-width: 800px;
+        }
+        .hero-headline-title-box h1 {
+            font-size: clamp(2.5rem, 2rem + 2.5vw, 3.8rem) !important;
+            font-weight: 400;
+            line-height: 1.2 !important;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+        }
+        .hero-sub-meta-caption {
+            font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.15rem);
+            color: #aaaaaa !important;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            opacity: 0.95;
+        }
+
+        /* AUTOMATIC FLUID RESPONSIVE RE-ENGINEERING BREAKPOINTS */
+        @media(max-width:1200px) {
+            .premium-hero-container {
+                padding: 40px 40px 80px 40px;
+                height: auto;
+                min-height: 100vh;
+                justify-content: flex-start;
+                gap: 140px;
+            }
+            .header-menu-links {
+                display: none; /* Collapses menu links cleanly on adaptive viewpoints */
+            }
+        }
+
+        @media(max-width:768px) {
+            .premium-hero-container {
+                padding: 30px 20px 60px 20px;
+                gap: 100px;
+            }
+            .header-brand-logo {
+                height: 32px;
+            }
+            .header-hotline-pinnacle {
+                padding: 10px 20px;
+                font-size: 0.8rem;
+            }
+            .hero-lower-content-stack {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="premium-hero-container">
+        
+        <header class="hero-navigation-header">
+            <img class="header-brand-logo" src="https://vipaccounts.org/tech-delta/wp-content/uploads/2026/04/logo-15.svg" alt="Ceramic Pro Mangalore Luxury Core Corporate Emblem Signature">
+            <ul class="header-menu-links">
+                <li><a href="#" class="active-link">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Blogs</a></li>
+                <li><a href="#">Gallery</a></li>
+                <li><a href="#">Ceramic Pro</a></li>
+            </ul>
+            <a href="tel:+916364268555" class="header-hotline-pinnacle">
+                <span>📞 +91 63642 68555</span>
+            </a>
+        </header>
+
+        <div class="hero-lower-content-stack">
+            <div class="hero-headline-title-box">
+                <h1>Premium Automotive Detailing<br>And Paint Protection Studio</h1>
+            </div>
+            <p class="hero-sub-meta-caption">Certified Ceramic Pro Applicators. Exceptional Finish. Long-Term Protection.</p>
+        </div>
+
+    </section>
+
+</body>
+</html>

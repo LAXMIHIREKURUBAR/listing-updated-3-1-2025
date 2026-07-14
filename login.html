@@ -1,0 +1,619 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ports of the World Directory</title>
+    <style>
+        /* Base Configuration */
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #000000;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 24px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        /* Auto-Responsive Table Grid Layout */
+        .directory-table {
+            display: grid;
+            /* Automatically handles multiple table blocks next to each other if space permits */
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* Individual Row Item Box representing the Table Row Row Unit */
+        .table-row {
+            display: flex;
+            border: 1px solid #000000; /* Full table block border line */
+            background-color: #ffffff;
+            /* Ensures rows in the same column span cleanly */
+            break-inside: avoid; 
+            margin-bottom: -1px; /* Collapses overlapping borders naturally */
+        }
+
+        /* Left Side: Country Header Column */
+        .country-column {
+            flex: 0 0 120px; /* Fixed width for the country segment side */
+            padding: 12px;
+            border-right: 1px solid #000000; /* Center vertical dividing column line */
+            background-color: #fafafa;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .country-name {
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 0;
+            font-size: 13px;
+            letter-spacing: 0.3px;
+            align-self: flex-start;
+            border-bottom: 1.5px solid #000000; /* Exact content-width border line underneath */
+            padding-bottom: 2px;
+        }
+
+        /* Right Side: Ports Listing Column */
+        .ports-column {
+            flex: 1;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            justify-content: center;
+        }
+
+        .port-item {
+            text-transform: uppercase;
+            margin: 0;
+            font-size: 12.5px;
+            color: #000000;
+        }
+
+        .region-text {
+            text-transform: none;
+            color: #444444;
+            font-weight: normal;
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 400px) {
+            .table-row {
+                flex-direction: column; /* Stacks vertically on extremely narrow displays */
+            }
+            .country-column {
+                flex: none;
+                border-right: none;
+                border-bottom: 1px solid #000000;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="directory-table">
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Alaska</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Cardova</span>
+            <span class="port-item">Valdez</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Albania</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Durres</span>
+            <span class="port-item">Vlore</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Algeria</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Algiers</span>
+            <span class="port-item">Annaba</span>
+            <span class="port-item">Berjaia</span>
+            <span class="port-item">Oran</span>
+            <span class="port-item">Skikda</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Angola</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Lobito</span>
+            <span class="port-item">Luanda</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Antigua</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">St. Johns</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Argentina</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Blanka</span>
+            <span class="port-item">Bahia</span>
+            <span class="port-item">Buenos Aires</span>
+            <span class="port-item">Cordoba</span>
+            <span class="port-item">Mendoza</span>
+            <span class="port-item">Rosario</span>
+            <span class="port-item">San Pedro</span>
+            <span class="port-item">Ushuaia</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Aruba</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Oranjestad</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Afghanistan</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Kabul</span>
+            <span class="port-item">Hairatan</span>
+            <span class="port-item">Torghundi</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Australia</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Adelaide, <span class="region-text">S. Australia</span></span>
+            <span class="port-item">Bellbay, <span class="region-text">Tasmania</span></span>
+            <span class="port-item">Brisbane, <span class="region-text">Queensland</span></span>
+            <span class="port-item">Broome, <span class="region-text">W. Australia</span></span>
+            <span class="port-item">Burnie, <span class="region-text">Tasmania</span></span>
+            <span class="port-item">Dampier, <span class="region-text">W. Australia</span></span>
+            <span class="port-item">Darwin, <span class="region-text">N. territories</span></span>
+            <span class="port-item">Fremantle, <span class="region-text">W. Australia</span></span>
+            <span class="port-item">Geraldton, <span class="region-text">W. Australia</span></span>
+            <span class="port-item">Gladstone, <span class="region-text">Queensland</span></span>
+            <span class="port-item">Hobart, <span class="region-text">Tasmania</span></span>
+            <span class="port-item">Melbourne, <span class="region-text">Victoria</span></span>
+            <span class="port-item">Port Hedland, <span class="region-text">W. Australia</span></span>
+            <span class="port-item">Sydney, <span class="region-text">New South Wales</span></span>
+            <span class="port-item">Townsville, <span class="region-text">Queensland</span></span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Austria</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Vienna</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Bahamas</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Nassau</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Bahrain</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Manama</span>
+            <span class="port-item">Umm Said</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Bangladesh</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Chittagong</span>
+            <span class="port-item">Mongla</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Barbados</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Bridgetown</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Belize</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Belize</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Benin</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Cotonou</span>
+            <span class="port-item">Port Novo</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Brazil</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Altamira</span>
+            <span class="port-item">Belem</span>
+            <span class="port-item">Behia</span>
+            <span class="port-item">Degio Suarez</span>
+            <span class="port-item">Fortaleza</span>
+            <span class="port-item">Itajai</span>
+            <span class="port-item">Macapa</span>
+            <span class="port-item">Manaus</span>
+            <span class="port-item">Paranagua</span>
+            <span class="port-item">Portoalegre</span>
+            <span class="port-item">Recife</span>
+            <span class="port-item">Rio Grande</span>
+            <span class="port-item">Rio Grande Do Sul</span>
+            <span class="port-item">Rio De Janeiro</span>
+            <span class="port-item">Salvador</span>
+            <span class="port-item">Sao Francisco Do Sul</span>
+            <span class="port-item">Santos</span>
+            <span class="port-item">Suape</span>
+            <span class="port-item">Vitoria</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Brunei</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Brunei</span>
+            <span class="port-item">Kuala Belait</span>
+            <span class="port-item">Muara</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Belgium</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Antwerp</span>
+            <span class="port-item">Brussels</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Botswana</h2>
+        </div>
+        <div class="ports-column"></div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Bulgaria</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Burgas</span>
+            <span class="port-item">Sofia</span>
+            <span class="port-item">Varna</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Croatia</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Rijeka</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Cambodia</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Kampongsom, <span class="region-text">Sihanoukville</span></span>
+            <span class="port-item">Phnom Penh</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Cameroon</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Douala</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Canada</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Halifax, <span class="region-text">Nova Scotia</span></span>
+            <span class="port-item">Montreal, <span class="region-text">Quebec</span></span>
+            <span class="port-item">Toronto, <span class="region-text">Ontario</span></span>
+            <span class="port-item">Prince Rupert, <span class="region-text">British Columbia</span></span>
+            <span class="port-item">Vancouver, <span class="region-text">British Columbia</span></span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Canary Islands</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Las Palmas</span>
+            <span class="port-item">Santa Cruz De Tenerife</span>
+            <span class="port-item">Tenerife</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Caroline</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Truk</span>
+            <span class="port-item">Ponape</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Chile</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Antofagasta</span>
+            <span class="port-item">Arica</span>
+            <span class="port-item">Chanaral</span>
+            <span class="port-item">Iquique</span>
+            <span class="port-item">Lirquen</span>
+            <span class="port-item">Punta Arenas</span>
+            <span class="port-item">San Antonio</span>
+            <span class="port-item">Santiago</span>
+            <span class="port-item">Talcahuano</span>
+            <span class="port-item">Valparaiso</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">China</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Belhai</span>
+            <span class="port-item">Dong Guan, <span class="region-text">Guangdong</span></span>
+            <span class="port-item">Duo</span>
+            <span class="port-item">Dailian, <span class="region-text">Liaoning</span></span>
+            <span class="port-item">Fancheng, <span class="region-text">Guangxi</span></span>
+            <span class="port-item">Foshan, <span class="region-text">Guangdong</span></span>
+            <span class="port-item">Fuzhou, <span class="region-text">Fujian</span></span>
+            <span class="port-item">Guangzhou, <span class="region-text">Guangdong</span></span>
+            <span class="port-item">Haikou, <span class="region-text">Guangdong</span></span>
+            <span class="port-item">Hangzhou</span>
+            <span class="port-item">Hong Kong</span>
+            <span class="port-item">Huangpu, <span class="region-text">Guangdong</span></span>
+            <span class="port-item">Hsingkang <span class="region-text">(Xingang)</span></span>
+            <span class="port-item">Jiangmen, <span class="region-text">Guangdong</span></span>
+            <span class="port-item">Lianyungang</span>
+            <span class="port-item">Luda</span>
+            <span class="port-item">Macou</span>
+            <span class="port-item">Nanjing, <span class="region-text">Jiangsu</span></span>
+            <span class="port-item">Nantung, <span class="region-text">Jiangsu</span></span>
+            <span class="port-item">Ningbo, <span class="region-text">Zhejiang</span></span>
+            <span class="port-item">Qingdao, <span class="region-text">Shangdong</span></span>
+            <span class="port-item">Quanzhou</span>
+            <span class="port-item">Quinghuang</span>
+            <span class="port-item">Shanghai, <span class="region-text">Jiangsu</span></span>
+            <span class="port-item">Shantou, <span class="region-text">Guangdong</span></span>
+            <span class="port-item">Shekou, <span class="region-text">Guangdong</span></span>
+            <span class="port-item">Shenzhen, <span class="region-text">Guangdong</span></span>
+            <span class="port-item">Shaoxing</span>
+            <span class="port-item">Suzhou</span>
+            <span class="port-item">Shiqi, <span class="region-text">Guangdong</span></span>
+            <span class="port-item">Tianjin</span>
+            <span class="port-item">Wuxi, <span class="region-text">Jiangsu</span></span>
+            <span class="port-item">Wuzhou, <span class="region-text">Guangdong</span></span>
+            <span class="port-item">Weihai</span>
+            <span class="port-item">Wuhu, <span class="region-text">Anhui</span></span>
+            <span class="port-item">Wenzhou</span>
+            <span class="port-item">Wu Han, <span class="region-text">Hubei</span></span>
+            <span class="port-item">Xiamen, <span class="region-text">Fujian</span></span>
+            <span class="port-item">Yangzhou, <span class="region-text">Fujian</span></span>
+            <span class="port-item">Yantai, <span class="region-text">Shangdong</span></span>
+            <span class="port-item">Zhanjiang, <span class="region-text">Guangdong</span></span>
+            <span class="port-item">Zhaoqing, <span class="region-text">Guangdong</span></span>
+            <span class="port-item">Zhuhai, <span class="region-text">Guangdong</span></span>
+            <span class="port-item">Zhangjiagang, <span class="region-text">Jiangsu</span></span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Columbia</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Barranquilla</span>
+            <span class="port-item">Buenaventura</span>
+            <span class="port-item">Cartagena</span>
+            <span class="port-item">Santa Marta</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Comoros Islands</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Moroni</span>
+            <span class="port-item">Mutsamudu</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Congo</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Pointe Noire</span>
+            <span class="port-item">Costa Rica</span>
+            <span class="port-item">Puerto Caldera</span>
+            <span class="port-item">Puerto Limon</span>
+            <span class="port-item">Puntarenas</span>
+            <span class="port-item">San Jose</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Cuba</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Havana</span>
+            <span class="port-item">Manzanillo</span>
+            <span class="port-item">Matanzas</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Cyprus</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Famagusta</span>
+            <span class="port-item">Larnaca</span>
+            <span class="port-item">Limassol</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Czechoslovakia</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Prague</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Denmark</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Aarhus</span>
+            <span class="port-item">Copenhagen</span>
+            <span class="port-item">Esbjerg</span>
+            <span class="port-item">Sonderburg</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Djibouti</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Djibouti</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Dominican Republic</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Rio Haina</span>
+            <span class="port-item">Santo Domingo</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Dominica</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Roseau</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Estonia</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Tallinn</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Ecuador</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Esmeraldas</span>
+            <span class="port-item">Guayaquil</span>
+            <span class="port-item">Manta</span>
+        </div>
+    </div>
+
+    <div class="table-row">
+        <div class="country-column">
+            <h2 class="country-name">Egypt</h2>
+        </div>
+        <div class="ports-column">
+            <span class="port-item">Adabiya</span>
+            <span class="port-item">Alexandria</span>
+            <span class="port-item">Damietta</span>
+            <span class="port-item">Port Suez</span>
+            <span class="port-item">Port Said</span>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

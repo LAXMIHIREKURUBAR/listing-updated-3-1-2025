@@ -1,0 +1,415 @@
+﻿<style>
+/* --- UNIQUE MOBILE CONTAINER BRANDING --- */
+.bsi-mob-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    direction: rtl; /* Ensures proper Arabic layout positioning */
+}
+
+.bsi-trigger-open img,
+.bsi-mob-branding img,
+.bsi-trigger-search img,
+.bsi-trigger-close img {
+    width: 25px;
+    cursor: pointer;
+}
+
+.bsi-mob-branding img {
+    width: 120px;
+}
+
+/* -----------------------------------------
+   SLIDE-IN DRAWER PANEL (Arabic Right-Aligned)
+-------------------------------------------- */
+.bsi-sliding-drawer {
+    position: fixed;
+    top: 0;
+    right: -80%; /* Aligned right for natural RTL Arabic movement */
+    width: 80%;
+    max-width: 320px;
+    height: 100%;
+    background: #f2f2f2;
+    transition: right 0.4s ease-on-out;
+    z-index: 999999 !important; /* Forces it above all template wrapper elements */
+    box-sizing: border-box;
+    overflow-y: auto;
+    padding: 20px;
+    border-left: 1px solid #ccc;
+    direction: rlt;
+    text-align: right;
+}
+
+.bsi-sliding-drawer.bsi-panel-visible {
+    right: 0;
+}
+
+/* DRAWER INTERNAL HEADER */
+.bsi-drawer-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    position: sticky;
+    top: 0;
+    background: #f2f2f2;
+    z-index: 1000;
+    direction: rtl;
+}
+
+.bsi-header-state-nested .bsi-mob-branding,
+.bsi-header-state-nested .bsi-trigger-search {
+    display: none !important;
+}
+
+/* BACK INTERACTION */
+.bsi-action-back {
+    display: none;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 500;
+    color: #000;
+    font-family: 'DIN 2014', sans-serif !important;
+}
+
+.bsi-action-back span {
+    text-decoration: underline; 
+    margin-right: 10px; /* Adjusted padding side for Arabic translation flow */
+}
+
+.bsi-header-state-nested .bsi-action-back {
+    display: block !important;
+}
+
+/* ROW SEPARATORS & INTERACTION LINKS */
+.bsi-nav-row,
+.bsi-subnav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    font-size: 16px;
+    cursor: pointer;
+    font-family: 'DIN 2014', sans-serif !important;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.bsi-nav-row a,
+.bsi-subnav-row a {
+    text-decoration: none;
+    color: black;
+    flex: 1;
+    text-align: right;
+}
+
+/* ACTIVE PRESENCE STYLE */
+.bsi-row-highlighted a {
+    color: #007bff !important;
+    font-weight: bold;
+}
+
+.bsi-glyph-arrow img {
+    width: 16px;
+    transform: scaleX(-1); /* Flips arrow direction for RTL views */
+}
+
+/* DEEP NESTED MENUS */
+.bsi-nested-group {
+    display: none;
+}
+
+.bsi-nested-heading {
+    font-size: 1.2rem;
+    font-family: 'DIN 2014', sans-serif !important;
+    font-weight: bold !important;
+    color: #000;
+    text-decoration: underline;
+    margin-bottom: 15px;
+    text-align: right;
+}
+
+/* SEARCH MODULE layout */
+.bsi-search-wrapper {
+    display: none;
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.bsi-search-wrapper input {
+    width: 100%;
+    padding: 10px 12px 10px 45px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    text-align: right;
+}
+
+.bsi-search-embed-icon {
+    position: absolute;
+    left: 15px; /* Positioned left to avoid blocking right-aligned text inputs */
+    top: 50%;
+    width: 20px;
+    opacity: 0.6;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+/* MODAL BLOCKER BACKGROUND OVERLAY */
+.bsi-scrim-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 99998 !important; /* Placed exactly under the panel layer */
+}
+
+.bsi-scrim-overlay.bsi-scrim-active {
+    display: block;
+}
+
+.bsi-lang-container {
+    display: flex;
+    direction: ltr;
+    gap: 5px;
+}
+</style>
+
+<div class="bsi-mob-container">
+    <div class="bsi-trigger-open">
+        <img src="https://vipaccounts.org/blacksand/wp-content/uploads/2025/11/toogle-icon.svg">
+    </div>
+    <div class="bsi-mob-branding">
+        <a href="https://vipaccounts.org/blacksand/ar/">
+            <img src="https://vipaccounts.org/blacksand/wp-content/uploads/2025/11/new-bsi-updated-logos.svg">
+        </a>
+    </div>
+
+    <div class="bsi-lang-container">
+        <a href="https://vipaccounts.org/blacksand/" class="trp-language-item">
+            <span>EN</span>
+        </a>
+        <div>|</div>
+        <a href="https://vipaccounts.org/blacksand/ar/" class="trp-language-item">
+            <span>عربي</span>
+        </a>
+    </div>
+
+    <div class="bsi-trigger-search" style="display:none">
+        <img src="https://vipaccounts.org/blacksand/wp-content/uploads/2025/12/search-mobile-dev.svg">
+    </div>
+</div>
+
+<div class="bsi-sliding-drawer" id="bsiMobilePanel">
+
+    <div class="bsi-drawer-topbar">
+        <div class="bsi-mob-branding">
+            <a href="https://vipaccounts.org/blacksand/ar/">
+                <img src="https://vipaccounts.org/blacksand/wp-content/uploads/2025/11/new-bsi-updated-logos.svg">
+            </a>
+        </div>
+
+        <div class="bsi-trigger-search">
+            <img src="https://vipaccounts.org/blacksand/wp-content/uploads/2025/12/search-mobile-dev.svg">
+        </div>
+
+        <span class="bsi-action-back" onclick="goBsiBack()">
+             <img src="https://vipaccounts.org/blacksand/wp-content/uploads/2025/12/back-mb-icon.svg" alt=""><span>عودة</span>
+        </span>
+
+        <div class="bsi-trigger-close" onclick="closeBsiMenu()">
+            <img src="https://vipaccounts.org/blacksand/wp-content/uploads/2025/11/Frame-352.svg">
+        </div>
+    </div>
+
+    <div id="bsiSearchBlock" class="bsi-search-wrapper">
+        <input type="text" placeholder="بحث..." id="bsiSearchField">
+        <img src="https://vipaccounts.org/blacksand/wp-content/uploads/2025/12/search-mobile-dev.svg" class="bsi-search-embed-icon" onclick="triggerBsiSearch()">
+    </div>
+
+    <!-- ROOT LEVEL MENU CONTAINER -->
+    <div id="bsiRootMenu">
+        <div class="bsi-nav-row" onclick="setBsiActive(this); openBsiSubmenu('bsi-whoweare')">
+            <a href="#">من نحن</a> <span class="bsi-glyph-arrow"><img src="https://vipaccounts.org/blacksand/wp-content/uploads/2025/12/mobile-arrow.svg"></span>
+        </div>
+        <div class="bsi-nav-row" onclick="setBsiActive(this); openBsiSubmenu('bsi-whatwedo')">
+            <a href="#">ما نقوم به</a> <span class="bsi-glyph-arrow"><img src="https://vipaccounts.org/blacksand/wp-content/uploads/2025/12/mobile-arrow.svg"></span>
+        </div>
+        <div class="bsi-nav-row" onclick="setBsiActive(this)">
+            <a href="https://vipaccounts.org/blacksand/ar/%d8%aa%d9%82%d9%86%d9%8a%d8%a7%d8%aa/">تكنولوجيا</a>
+        </div>
+        <div class="bsi-nav-row" onclick="setBsiActive(this)">
+            <a href="https://vipaccounts.org/blacksand/ar/%d9%85%d9%86%d8%b4%d8%a3%d8%aa%d9%86%d8%a7/">مرافقنا</a>
+        </div>
+        <div class="bsi-nav-row" onclick="setBsiActive(this)">
+            <a href="https://vipaccounts.org/blacksand/ar/%d9%81%d8%b1%d9%8a%d9%82-%d8%b9%d9%85%d9%84%d9%86%d8%a7/">شعبنا</a>
+        </div>
+        <div class="bsi-nav-row" onclick="setBsiActive(this)">
+            <a href="https://vipaccounts.org/blacksand/ar/%d8%a7%d9%84%d9%88%d8%b8%d8%a7%d8%a6%d9%81/">وظائف</a>
+        </div>
+        <div class="bsi-nav-row" onclick="setBsiActive(this)">
+            <a href="https://vipaccounts.org/blacksand/wp-content/uploads/2026/04/Black-Sands-Investments-BSI-PROFILE-updated.pdf" download>الملف التعريفي لشركة BSI</a>
+        </div> 
+        <div class="bsi-nav-row" onclick="setBsiActive(this); openBsiSubmenu('bsi-contact')">
+            <a href="#">اتصال</a> <span class="bsi-glyph-arrow"><img src="https://vipaccounts.org/blacksand/wp-content/uploads/2025/12/mobile-arrow.svg"></span>
+        </div>
+    </div>
+
+    <!-- LEVEL 2 SUBMENUS -->
+    <div id="bsi-whatwedo" class="bsi-nested-group">
+        <div class="bsi-nested-heading">ما نقوم به</div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d8%a7%d9%84%d9%82%d8%af%d8%b1%d8%a7%d8%ca-%d9%82%d8%ad%d8%b3%d8%a8-%d8%a7%d9%84%d9%85%d8%ac%d8%a7%d9%84/">القدرات حسب المجال</a></div>
+        <div class="bsi-subnav-row" onclick="setBsiActive(this); openBsiSubmenu('bsi-services')">
+            <a href="#">الخدمات</a> <span class="bsi-glyph-arrow"><img src="https://vipaccounts.org/blacksand/wp-content/uploads/2025/12/mobile-arrow.svg"></span>
+        </div>
+        <div class="bsi-subnav-row" onclick="setBsiActive(this); openBsiSubmenu('bsi-products')">
+            <a href="#">المنتجات</a> <span class="bsi-glyph-arrow"><img src="https://vipaccounts.org/blacksand/wp-content/uploads/2025/12/mobile-arrow.svg"></span>
+        </div>
+    </div>
+
+    <div id="bsi-services" class="bsi-nested-group">
+        <div class="bsi-nested-heading">الخدمات</div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%ad%d9%84%d9%88%d9%84-%d8%a7%d9%84%d9%86%d9%81%d8%b7-%d9%88%d8%a7%d9%84%d8%ba%d8%a7%d8%b2/">حلول النفط والغاز</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%a7%d9%84%d8%b0%d9%83%d8%a7%d8%a1-%d8%a7%d9%84%d8%a7%d8%b5%d8%b7%d9%86%d8%a7%d8%b9%d9%8a-%d9%88%d8%a7%d9%84%d8%aa%d9%82%d9%86%d9%8a%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%aa%d9%82%d8%af%d9%85%d8%a9/">الذكاء الاصطناعي والتقنيات المتقدمة</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%a7%d9%84%d9%87%d9%86%d8%af%d8%b3%d8%a9-%d9%88%d8%a7%d9%84%d9%85%d8%b4%d8%aa%d8%b1%d9%8a%d8%a7%d8%aa-%d9%88%d8%a7%d9%84%d8%a5%d9%86%d8%b4%d8%a7%d8%a1%d8%a7%d8%aa-%d9%88%d8%a7%d9%84%d8%a8%d9%86/">المشاريع الهندسية والمشتريات والإنشاءات والبنية التحتية</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%a7%d9%84%d8%a8%d8%aa%d8%b1%d9%88%d9%83%d9%8a%d9%85%d8%a7%d9%88%d9%8a%d8%a7%d8%aa-%d9%88%d8%a7%d9%84%d8%aa%d9%83%d8%b1%d9%8a%d8%b1/">البتروكيماويات والتكرير</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%a7%d9%84%d8%a8%d8%aa%d8%b1%d9%88%d9%83%d9%8a%d9%85%d8%a7%d9%88%d9%8a%d8%a7%d8%aa-%d9%88%d8%a7%d9%84%d8%aa%d9%83%d8%b1%d9%8a%d8%b1/">التصنيع والتجهيز</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%a7%d9%84%d8%b7%d8%a7%d9%82%d8%a9-%d9%88%d8%a7%d9%84%d9%85%d8%b1%d8%a7%d9%81%d9%82/">الطاقة والمرافق</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d9%84%d9%88%d8%ac%d8%b3%d8%aa%d9%8a%d8%a9-%d8%a7%d9%84%d8%b5%d9%86%d8%a7%d8%b9%d9%8a%d8%a9-%d9%88%d8%a7%d9%84%d8%aa%d9%86%d9%82%d9%84/">الخدمات اللوجستية الصناعية والتنقل</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%a7%d9%84%d8%b7%d8%a7%d9%82%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d8%ac%d8%af%d8%af%d8%a9-%d9%88%d8%a7%d9%84%d8%a7%d8%b3%d8%aa%d8%af%d8%a7%d9%85%d8%a9/">الطاقة المتجددة والاستدامة</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%a7%d9%84%d8%aa%d8%b9%d8%af%d9%8a%d9%86-%d9%88%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%af%d9%86/">التعدين والمعادن</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%a7%d9%84%d9%85%d9%88%d8%a7%d9%86%d8%a6-%d9%88%d8%a7%d9%84%d9%85%d8%ad%d8%b7%d8%a7%d8%aa-%d8%a7%d9%84%d8%a8%d8%ad%d8%b1%d9%8a%d8%a9/">الموانئ والمحطات والخدمات البحرية</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d9%8a%d8%a7%d9%87-%d9%88%d8%a7%d9%84%d8%b5%d8%b1%d9%81-%d8%a7%d9%84%d8%b5%d8%ad%d9%8a/">خدمات المياه ومعالجة مياه الصرف</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a5%d8%af%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d9%85%d8%b1%d8%a7%d9%81%d9%82/">خدمات إدارة المرافق</a></div>
+    </div>
+
+    <div id="bsi-products" class="bsi-nested-group">
+        <div class="bsi-nested-heading">المنتجات</div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa/%d9%85%d8%b9%d8%af%d8%a7%d8%aa-%d8%a7%d9%84%d9%86%d9%81%d8%b7-%d9%88%d8%a7%d9%84%d8%ba%d8%a7%d8%b2/">معدات النفط والغاز</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa/%d8%a3%d9%86%d8%b8%d9%85%d8%a9-%d8%a7%d9%84%d8%a3%d8%aa%d9%85%d8%aa%d8%a9-%d9%88%d8%a7%d9%84%d8%b0%d9%83%d8%a7%d8%a1-%d8%a7%d9%84%d8%a7%d8%b5%d8%b7%d9%86%d8%a7%d8%b9%d9%8a/">أنظمة الأتمتة والذكاء الاصطناعي</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa/%d8%a7%d9%84%d9%85%d9%82%d8%b7%d9%88%d8%b1%d8%a7%d8%aa-%d9%88%d8%a7%d9%84%d9%85%d8%b1%d9%83%d8%a8%d8%a7%d8%aa-%d8%a7%d9%84%d8%b5%d9%86%d8%a7%d8%b9%d9%8a%d8%a9/">المقطورات والمركبات الصناعية</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa/%d8%a7%d9%84%d9%85%d9%83%d9%88%d9%86%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%b5%d9%86%d8%b9%d8%a9/">المكونات المصنعة</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa/%d8%a7%d9%84%d8%a3%d9%86%d8%b8%d9%85%d8%a9-%d8%a7%d9%84%d9%87%d9%8a%d8%af%d8%b1%d9%88%d9%84%d9%8a%d9%83%d9%8a%d8%a9/">الأنظمة الهيدروليكية</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa/%d9%85%d8%b9%d8%af%d8%a7%d8%aa-%d8%a7%d9%84%d8%b7%d8%a7%d9%82%d8%a9-%d9%88%d8%a7%d9%84%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a1/">معدات الطاقة والكهرباء</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa/%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa-%d8%a7%d9%84%d8%b7%d8%a7%d9%82%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d8%ac%d8%af%d8%af%d8%a9/">منتجات الطاقة المتجددة</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa/%d8%a7%d9%84%d8%ba%d8%a7%d8%b2%d8%a7%d8%aa-%d8%a7%d9%84%d8%b5%d9%86%d8%a7%d8%b9%d9%8a%d8%a9-%d9%88%d8%ba%d8%a7%d8%b2%d8%a7%d8%aa-%d8%a7%d9%84%d8%b7%d8%a7%d9%82%d8%a9/">الغازات الصناعية وغازات الطاقة</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa/%d9%85%d8%b9%d8%af%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%b9%d8%af%d9%8a%d9%86-%d9%88%d9%85%d9%86%d8%a7%d9%88%d9%84%d8%a9-%d8%a7%d9%84%d9%85%d9%88%d8%a7%d8%af/">معدات التعدين ومناولة المواد</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa/%d9%85%d8%b9%d8%af%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d9%88%d8%a7%d9%86%d8%a6-%d9%88%d8%a7%d9%84%d9%85%d9%84%d8%a7%d8%ad%d8%a9-%d8%a7%d9%84%d8%a8%d8%ad%d8%b1%d9%8a%d8%a9/">معدات الموانئ والخدمات البحرية</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa/%d8%a7%d9%84%d9%85%d8%b1%d8%a7%d9%81%d9%82-%d9%88%d9%85%d8%b9%d8%af%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%ae%d9%8a%d9%85/">معدات المرافق والمعسكرات</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa/%d8%a7%d9%84%d9%85%d9%88%d8%a7%d8%af-%d8%a7%d9%84%d8%a7%d8%b3%d8%aa%d9%87%d9%84%d8%a7%d9%83%d9%8a%d8%a9-%d8%a7%d9%84%d8%b5%d9%86%d8%a7%d8%b9%d9%8a%d8%a9/">المستهلكات الصناعية</a></div>
+    </div>
+
+    <div id="bsi-whoweare" class="bsi-nested-group">
+        <div class="bsi-nested-heading">من نحن</div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d9%85%d8%b9%d9%84%d9%88%d9%85%d8%a7%d8%aa-%d8%b9%d9%86%d8%a7/">معلومات عنا</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d9%82%d9%8a%d8%a7%d8%af%d8%a9/">قيادة</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d8%a7%d9%84%d8%aa%d8%b2%d8%a7%d9%85%d9%86%d8%a7/">التزامنا</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d8%b4%d8%b1%d8%a7%d9%83%d8%aa%d9%86%d8%a7/">شركاؤنا</a></div>
+    </div>
+
+    <div id="bsi-contact" class="bsi-nested-group">
+        <div class="bsi-nested-heading">يتصل </div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d8%a7%d8%aa%d8%b5%d9%84-%d8%a8%d9%86%d8%a7/">اتصل بنا</a></div>
+        <div class="bsi-subnav-row"><a href="https://vipaccounts.org/blacksand/ar/%d8%a3%d8%ae%d8%a8%d8%a7%d8%b1/">أخبار</a></div>
+    </div>
+
+</div>
+
+<div class="bsi-scrim-overlay"></div>
+
+<script>
+const bsiToggle = document.querySelector('.bsi-trigger-open');
+const bsiPanel = document.getElementById('bsiMobilePanel');
+const bsiOverlay = document.querySelector('.bsi-scrim-overlay');
+const bsiHeader = document.querySelector('.bsi-drawer-topbar');
+const bsiSearchTriggers = document.querySelectorAll('.bsi-trigger-search');
+const bsiSearchArea = document.getElementById('bsiSearchBlock');
+
+let bsiHistoryStack = [];
+
+function setBsiActive(element) {
+    document.querySelectorAll(".bsi-nav-row, .bsi-subnav-row")
+        .forEach(item => item.classList.remove("bsi-row-highlighted"));
+    element.classList.add("bsi-row-highlighted");
+}
+
+/* WIRE CLICK INTERACTION TO THE HAMBURGER BUTTON */
+if(bsiToggle) {
+    bsiToggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        resetBsiToRoot();
+        bsiPanel.classList.add('bsi-panel-visible');
+        bsiOverlay.classList.add('bsim-scrim-active');
+        bsiOverlay.style.display = "block";
+    });
+}
+
+function closeBsiMenu() {
+    bsiPanel.classList.remove('bsi-panel-visible');
+    bsiOverlay.classList.remove('bsim-scrim-active');
+    bsiOverlay.style.display = "none";
+    resetBsiToRoot();
+    document.querySelectorAll(".bsi-nav-row, .bsi-subnav-row")
+        .forEach(item => item.classList.remove("bsi-row-highlighted"));
+}
+
+if(bsiOverlay) {
+    bsiOverlay.addEventListener('click', closeBsiMenu);
+}
+
+function openBsiSubmenu(targetId) {
+    bsiHistoryStack.push(targetId);
+    bsiSearchArea.style.display = "none";
+    document.querySelectorAll('.bsi-nested-group').forEach(menu => menu.style.display = "none");
+    document.getElementById('bsiRootMenu').style.display = "none";
+    document.getElementById(targetId).style.display = "block";
+    bsiHeader.classList.add('bsi-header-state-nested');
+}
+
+function goBsiBack() {
+    bsiHistoryStack.pop();
+    document.querySelectorAll('.bsi-nested-group').forEach(menu => menu.style.display = "none");
+    bsiSearchArea.style.display = "none";
+
+    if (bsiHistoryStack.length === 0) {
+        document.getElementById('bsiRootMenu').style.display = "block";
+        bsiHeader.classList.remove('bsi-header-state-nested');
+    } else {
+        let absolutePrevious = bsiHistoryStack[bsiHistoryStack.length - 1];
+        document.getElementById(absolutePrevious).style.display = "block";
+    }
+}
+
+function resetBsiToRoot() {
+    bsiHistoryStack = [];
+    document.querySelectorAll('.bsi-nested-group').forEach(menu => menu.style.display = "none");
+    bsiSearchArea.style.display = "none";
+    document.getElementById('bsiRootMenu').style.display = "block";
+    bsiHeader.classList.remove('bsi-header-state-nested');
+}
+
+bsiSearchTriggers.forEach(trigger => {
+    trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        bsiPanel.classList.add('bsi-panel-visible');
+        bsiOverlay.classList.add('bsim-scrim-active');
+        bsiOverlay.style.display = "block";
+
+        document.querySelectorAll('.bsi-nested-group').forEach(menu => menu.style.display = "none");
+        document.getElementById('bsiRootMenu').style.display = "none";
+
+        bsiSearchArea.style.display = "flex";
+        bsiHeader.classList.add('bsi-header-state-nested');
+    });
+});
+
+function triggerBsiSearch() {
+    const textVal = document.getElementById('bsiSearchField').value.trim();
+    if (textVal) {
+        alert("البحث عن: " + textVal);
+    }
+}
+</script>
